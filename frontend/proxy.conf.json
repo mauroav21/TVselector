@@ -1,0 +1,18 @@
+{
+  "/register": {
+    "target": "http://localhost:8081",
+    "secure": false
+  },
+  "/login": {
+    "target": "http://localhost:8081",
+    "secure": false
+  },
+  "/search": {
+    "target": "http://localhost:8081",
+    "secure": false
+  },
+  "/media": {
+    "target": "http://localhost:8081",
+    "secure": false
+  }
+}

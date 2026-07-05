@@ -1,0 +1,23 @@
+# Environment files with secrets
+.env
+backend/.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backend
+backend/*.exe
+backend/testdata/rapid/
+
+# Frontend (handled by frontend/.gitignore)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Docker volumes
+postgres_data/
