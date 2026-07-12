@@ -1,6 +1,8 @@
 # Environment files with secrets
 .env
-backend/.env
+.env.local
+**/.env
+**/.env.local
 
 # IDE
 .vscode/
@@ -10,14 +12,26 @@ backend/.env
 .DS_Store
 Thumbs.db
 
-# Backend
-backend/*.exe
-backend/testdata/rapid/
+# Rust
+backend-rust/target/
+**/*.rs.bk
 
-# Frontend (handled by frontend/.gitignore)
-frontend/node_modules/
-frontend/dist/
-frontend/.angular/
+# Node / pnpm
+node_modules/
+**/node_modules/
 
-# Docker volumes
-postgres_data/
+# Next.js
+frontend-next/.next/
+frontend-next/out/
+frontend-next/next-env.d.ts
+frontend-next/tsconfig.tsbuildinfo
+
+# CDK
+infra/cdk.out/
+infra/*.js
+infra/*.d.ts
+!infra/jest.config.js
+
+# DynamoDB Local
+dynamodb-local-data/
+shared-local-instance.db

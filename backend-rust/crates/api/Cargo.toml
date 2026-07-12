@@ -1,0 +1,26 @@
+[package]
+name = "api"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+domain = { path = "../domain" }
+repo-dynamo = { path = "../repo-dynamo" }
+tmdb-client = { path = "../tmdb-client" }
+axum = "0.7"
+tokio = { version = "1", features = ["rt", "macros"] }
+lambda_http = "0.13"
+tower = "0.4"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+bcrypt = "0.15"
+aws-config = "1"
+aws-sdk-dynamodb = "1"
+aws-sdk-ssm = "1"
+
+[dev-dependencies]
+tower = { version = "0.4", features = ["util"] }
+http-body-util = "0.1"
+proptest = "1"

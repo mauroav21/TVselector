@@ -1,5 +1,7 @@
 # Design Document — movies-series-manager
 
+> **Nota de arquitectura (actualizada):** este documento describe el diseño *original* (Go/Gin/GORM/PostgreSQL + Angular + OMDb) usado para especificar el comportamiento del producto. El sistema fue reescrito a una arquitectura serverless en AWS — **Rust (axum) en Lambda + DynamoDB + Next.js estático en S3/CloudFront**, usando **TMDB** (no OMDb) como proxy de búsqueda — ver `README.md` en la raíz del repo para la arquitectura actual. Las 20 Correctness Properties de más abajo siguen siendo el contrato de comportamiento válido; solo cambió la implementación que las satisface (p. ej. la unicidad de `id_imdb` por usuario ahora se aplica con un item de bloqueo transaccional en DynamoDB en vez de una constraint UNIQUE de Postgres, y el `id` de MediaItem es un ULID string en vez de un entero serial).
+
 ## Overview
 
 `movies-series-manager` es una aplicación web full-stack que permite a dos usuarios (una pareja) gestionar conjuntamente su lista de películas y series. El sistema se compone de:
