@@ -9,7 +9,7 @@ export interface CreateMediaRequest {
 }
 
 export interface PatchMediaRequest {
-  status?: "pendiente" | "visto";
+  status?: "pendiente" | "en_progreso" | "visto";
   rating?: number;
 }
 

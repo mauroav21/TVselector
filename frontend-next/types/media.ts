@@ -5,7 +5,7 @@ export interface MediaItem {
   titulo: string;
   tipo: "movie" | "series";
   poster_url: string | null;
-  status: "pendiente" | "visto";
+  status: "pendiente" | "en_progreso" | "visto";
   rating: number | null;
   created_at: string;
   updated_at: string;
@@ -19,4 +19,4 @@ export interface SearchResult {
 }
 
 export type FilterTipo = "todos" | "movie" | "series";
-export type FilterStatus = "todos" | "pendiente" | "visto";
+export type FilterStatus = "todos" | "pendiente" | "en_progreso" | "visto";

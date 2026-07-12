@@ -18,6 +18,7 @@ const tipoOptions: { value: FilterTipo; label: string }[] = [
 const statusOptions: { value: FilterStatus; label: string }[] = [
   { value: "todos", label: "Todos" },
   { value: "pendiente", label: "Pendiente" },
+  { value: "en_progreso", label: "En progreso" },
   { value: "visto", label: "Vistos" },
 ];
 
@@ -37,9 +38,10 @@ function Segmented<T extends string>({
           key={opt.value}
           type="button"
           onClick={() => onChange(opt.value)}
+          aria-pressed={value === opt.value}
           className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-200 active:scale-95 ${
             value === opt.value
-              ? "shadow-elevation-1 bg-white text-zinc-900 dark:bg-surface-700 dark:text-zinc-100"
+              ? "shadow-elevation-1 bg-white text-zinc-900 dark:bg-zinc-100 dark:text-zinc-900"
               : "text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
           }`}
         >

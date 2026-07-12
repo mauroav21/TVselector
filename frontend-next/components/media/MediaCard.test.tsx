@@ -33,7 +33,7 @@ describe("MediaCard", () => {
           .map((s) => s.replace(/\s+/g, " ").trim())
           .filter((s) => s.length > 0),
         fc.constantFrom(...(["movie", "series"] as const)),
-        fc.constantFrom(...(["pendiente", "visto"] as const)),
+        fc.constantFrom(...(["pendiente", "en_progreso", "visto"] as const)),
         fc.option(fc.integer({ min: 1, max: 5 }), { nil: null }),
         (titulo, tipo, status, rating) => {
           const item = makeItem({ titulo, tipo, status, rating });
