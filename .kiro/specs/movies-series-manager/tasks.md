@@ -1,5 +1,7 @@
 V2# Implementation Plan: movies-series-manager
 
+> **Nota de arquitectura (actualizada):** este plan describe la implementación original (Go/Angular); el sistema fue reescrito a Rust/Lambda + DynamoDB + Next.js estático — ver `README.md`.
+
 ## Overview
 
 Implementación full-stack de la aplicación de gestión de películas y series. El plan sigue un orden incremental: infraestructura y modelos → capa de datos → autenticación → proxy IMDb → CRUD de media → router → frontend modelos/servicios → componentes Angular → tests unitarios → property-based tests → integration tests.

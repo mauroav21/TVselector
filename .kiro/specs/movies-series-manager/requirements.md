@@ -1,5 +1,7 @@
 # Requirements Document
 
+> **Nota de arquitectura (actualizada):** stack reescrito a Rust/Lambda + DynamoDB + Next.js estático (S3/CloudFront) con TMDB en vez de OMDb — ver `README.md`. Los requisitos de producto de más abajo siguen vigentes.
+
 ## Introduction
 
 Web application para que dos usuarios (una pareja) gestionen conjuntamente su lista de películas y series. Permite buscar títulos a través de un proxy hacia la API de IMDb, agregarlos a una lista compartida, marcarlos como vistos o pendientes, y asignarles una valoración personal. El sistema expone una API REST en Go (Gin + GORM) con autenticación JWT y una SPA en Angular 17+ con diseño Dark Mode estilo Netflix.

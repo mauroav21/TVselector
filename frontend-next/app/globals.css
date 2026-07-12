@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Switches Tailwind's `dark:` variant to a class-based strategy so the manual
+   toggle in useTheme.ts can override the OS-level prefers-color-scheme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens extracted from mauroav.dev: Geist fonts, Apple-style blue
+   accent (#0071e3 / #2997ff), zinc-based dark surfaces, light #f5f5f7 surfaces. */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-accent: #0071e3;
+  --color-accent-hover: #2997ff;
+
+  --color-surface-950: #0a0a0a;
+  --color-surface-900: #111113;
+  --color-surface-800: #18181b;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+html.dark {
+  color-scheme: dark;
+}

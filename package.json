@@ -1,0 +1,14 @@
+{
+  "name": "tvselector",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev:web": "pnpm --filter frontend-next dev",
+    "build:web": "pnpm --filter frontend-next build",
+    "test:web": "pnpm --filter frontend-next test",
+    "cdk": "pnpm --filter infra cdk",
+    "dynamodb:local": "docker compose -f docker-compose.dev.yml up -d",
+    "dynamodb:local:down": "docker compose -f docker-compose.dev.yml down"
+  }
+}
