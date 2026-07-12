@@ -2,6 +2,7 @@ use crate::errors::AppError;
 use serde::{Deserialize, Serialize};
 
 pub const STATUS_PENDIENTE: &str = "pendiente";
+pub const STATUS_EN_PROGRESO: &str = "en_progreso";
 pub const STATUS_VISTO: &str = "visto";
 pub const TIPO_MOVIE: &str = "movie";
 pub const TIPO_SERIES: &str = "series";
@@ -54,9 +55,9 @@ impl PatchMediaRequest {
     // Feature: movies-series-manager, Property 14 & 15: valid values -> Ok, invalid -> 422.
     pub fn validate(&self) -> Result<(), AppError> {
         if let Some(status) = &self.status {
-            if status != STATUS_PENDIENTE && status != STATUS_VISTO {
+            if status != STATUS_PENDIENTE && status != STATUS_EN_PROGRESO && status != STATUS_VISTO {
                 return Err(AppError::Validation(
-                    "status: must be pendiente or visto".into(),
+                    "status: must be pendiente, en_progreso, or visto".into(),
                 ));
             }
         }
@@ -80,7 +81,7 @@ mod tests {
         // Feature: movies-series-manager, Property 15: invalid status or out-of-range rating always fails.
         #[test]
         fn property_15_invalid_status_always_fails(status in "[a-z]{1,15}") {
-            prop_assume!(status != STATUS_PENDIENTE && status != STATUS_VISTO);
+            prop_assume!(status != STATUS_PENDIENTE && status != STATUS_EN_PROGRESO && status != STATUS_VISTO);
             let req = PatchMediaRequest { status: Some(status), rating: None };
             prop_assert!(req.validate().is_err());
         }
@@ -93,8 +94,15 @@ mod tests {
 
         // Feature: movies-series-manager, Property 14: valid status/rating combinations always pass.
         #[test]
-        fn property_14_valid_values_always_pass(rating in 1..=5i32) {
-            let req = PatchMediaRequest { status: Some(STATUS_VISTO.to_string()), rating: Some(rating) };
+        fn property_14_valid_values_always_pass(
+            status in prop_oneof![
+                Just(STATUS_PENDIENTE.to_string()),
+                Just(STATUS_EN_PROGRESO.to_string()),
+                Just(STATUS_VISTO.to_string()),
+            ],
+            rating in 1..=5i32,
+        ) {
+            let req = PatchMediaRequest { status: Some(status), rating: Some(rating) };
             prop_assert!(req.validate().is_ok());
         }
     }

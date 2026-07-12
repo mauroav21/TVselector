@@ -10,7 +10,7 @@ const mediaItemArb: fc.Arbitrary<MediaItem> = fc.record({
   titulo: fc.string({ minLength: 1, maxLength: 40 }),
   tipo: fc.constantFrom("movie", "series"),
   poster_url: fc.option(fc.webUrl(), { nil: null }),
-  status: fc.constantFrom("pendiente", "visto"),
+  status: fc.constantFrom("pendiente", "en_progreso", "visto"),
   rating: fc.option(fc.integer({ min: 1, max: 5 }), { nil: null }),
   created_at: fc.constant("2024-01-01T00:00:00Z"),
   updated_at: fc.constant("2024-01-01T00:00:00Z"),
@@ -25,7 +25,7 @@ describe("filterMediaItems", () => {
       fc.property(
         fc.array(mediaItemArb, { maxLength: 30 }),
         fc.constantFrom(...(["todos", "movie", "series"] as const)),
-        fc.constantFrom(...(["todos", "pendiente", "visto"] as const)),
+        fc.constantFrom(...(["todos", "pendiente", "en_progreso", "visto"] as const)),
         (items, filterTipo, filterStatus) => {
           const result = filterMediaItems(items, filterTipo, filterStatus);
           const expected = items.filter(

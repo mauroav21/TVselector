@@ -50,7 +50,7 @@ function MediaPageContent() {
     [showToast],
   );
 
-  const handleStatusChange = useCallback(async (item: MediaItem, status: "pendiente" | "visto") => {
+  const handleStatusChange = useCallback(async (item: MediaItem, status: MediaItem["status"]) => {
     const updated = await mediaApi.patch(item.id, { status });
     setAllItems((items) => items.map((i) => (i.id === updated.id ? updated : i)));
   }, []);

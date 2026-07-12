@@ -4,10 +4,29 @@ import type { MediaItem } from "@/types/media";
 
 interface Props {
   item: MediaItem;
-  onStatusChange: (status: "pendiente" | "visto") => void;
+  onStatusChange: (status: MediaItem["status"]) => void;
   onRatingChange: (rating: number) => void;
   onDelete: () => void;
 }
+
+const STATUS_CYCLE: Record<MediaItem["status"], MediaItem["status"]> = {
+  pendiente: "en_progreso",
+  en_progreso: "visto",
+  visto: "pendiente",
+};
+
+const STATUS_LABEL: Record<MediaItem["status"], string> = {
+  pendiente: "Pendiente",
+  en_progreso: "En progreso",
+  visto: "✓ Vista",
+};
+
+const STATUS_STYLE: Record<MediaItem["status"], string> = {
+  pendiente:
+    "bg-zinc-100 text-zinc-500 hover:bg-zinc-200 dark:bg-surface-800 dark:text-zinc-400 dark:hover:bg-white/10",
+  en_progreso: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  visto: "bg-accent/10 text-accent",
+};
 
 /** Renders titulo/tipo/status/poster/rating; shows "–" when rating is null (Property 20). */
 export function MediaCard({ item, onStatusChange, onRatingChange, onDelete }: Props) {
@@ -56,14 +75,11 @@ export function MediaCard({ item, onStatusChange, onRatingChange, onDelete }: Pr
 
         <button
           type="button"
-          onClick={() => onStatusChange(item.status === "pendiente" ? "visto" : "pendiente")}
-          className={`w-fit rounded-full px-2.5 py-0.5 text-xs font-medium transition-all duration-200 active:scale-95 ${
-            item.status === "visto"
-              ? "bg-accent/10 text-accent"
-              : "bg-zinc-100 text-zinc-500 hover:bg-zinc-200 dark:bg-surface-800 dark:text-zinc-400 dark:hover:bg-white/10"
-          }`}
+          onClick={() => onStatusChange(STATUS_CYCLE[item.status])}
+          title="Cambiar estado"
+          className={`w-fit rounded-full px-2.5 py-0.5 text-xs font-medium transition-all duration-200 active:scale-95 ${STATUS_STYLE[item.status]}`}
         >
-          {item.status === "visto" ? "✓ Vista" : "Pendiente"}
+          {STATUS_LABEL[item.status]}
         </button>
 
         <div className="mt-auto flex items-center gap-2 pt-1">
