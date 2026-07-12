@@ -24,6 +24,7 @@ node_modules/
 frontend-next/.next/
 frontend-next/out/
 frontend-next/next-env.d.ts
+frontend-next/tsconfig.tsbuildinfo
 
 # CDK
 infra/cdk.out/
