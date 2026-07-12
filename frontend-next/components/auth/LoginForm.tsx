@@ -3,8 +3,10 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/lib/hooks/useAuth";
+import { Button } from "@/components/ui/Button";
+import { TextField } from "@/components/ui/TextField";
 import { ApiError } from "@/lib/api/client";
+import { useAuth } from "@/lib/hooks/useAuth";
 
 export function LoginForm() {
   const { login } = useAuth();
@@ -29,38 +31,36 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex w-full max-w-sm flex-col gap-4">
-      <div>
-        <label className="mb-1 block text-sm text-zinc-500 dark:text-zinc-400">Email</label>
-        <input
-          type="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent dark:border-zinc-800 dark:bg-surface-900 dark:text-zinc-100"
-        />
-      </div>
-      <div>
-        <label className="mb-1 block text-sm text-zinc-500 dark:text-zinc-400">Contraseña</label>
-        <input
+    <form
+      onSubmit={handleSubmit}
+      className="animate-fade-up shadow-elevation-2 w-full max-w-sm rounded-3xl border border-black/5 bg-white/60 p-7 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04]"
+      style={{ animationDelay: "80ms" }}
+    >
+      <div className="flex flex-col gap-4">
+        <TextField label="Email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <TextField
+          label="Contraseña"
           type="password"
           required
+          autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent dark:border-zinc-800 dark:bg-surface-900 dark:text-zinc-100"
         />
       </div>
-      {error && <p className="text-sm text-red-500">{error}</p>}
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white transition hover:bg-accent-hover disabled:opacity-50"
-      >
+
+      {error && (
+        <p className="animate-fade-in mt-3 rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-400">
+          {error}
+        </p>
+      )}
+
+      <Button type="submit" disabled={isSubmitting} className="mt-6 w-full">
         {isSubmitting ? "Ingresando..." : "Ingresar"}
-      </button>
-      <p className="text-center text-sm text-zinc-500 dark:text-zinc-400">
+      </Button>
+
+      <p className="mt-5 text-center text-sm text-zinc-500 dark:text-zinc-400">
         ¿No tienes cuenta?{" "}
-        <Link href="/register/" className="text-accent hover:underline">
+        <Link href="/register/" className="font-medium text-accent hover:underline">
           Regístrate
         </Link>
       </p>

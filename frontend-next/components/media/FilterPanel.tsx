@@ -21,41 +21,40 @@ const statusOptions: { value: FilterStatus; label: string }[] = [
   { value: "visto", label: "Vistos" },
 ];
 
+function Segmented<T extends string>({
+  options,
+  value,
+  onChange,
+}: {
+  options: { value: T; label: string }[];
+  value: T;
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div className="inline-flex gap-0.5 rounded-full border border-black/5 bg-black/[0.03] p-1 dark:border-white/10 dark:bg-white/5">
+      {options.map((opt) => (
+        <button
+          key={opt.value}
+          type="button"
+          onClick={() => onChange(opt.value)}
+          className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-200 active:scale-95 ${
+            value === opt.value
+              ? "shadow-elevation-1 bg-white text-zinc-900 dark:bg-surface-700 dark:text-zinc-100"
+              : "text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
+          }`}
+        >
+          {opt.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function FilterPanel({ filterTipo, filterStatus, onFilterTipoChange, onFilterStatusChange }: Props) {
   return (
-    <div className="flex flex-wrap gap-4">
-      <div className="flex gap-1 rounded-lg border border-zinc-200 p-1 dark:border-zinc-800">
-        {tipoOptions.map((opt) => (
-          <button
-            key={opt.value}
-            type="button"
-            onClick={() => onFilterTipoChange(opt.value)}
-            className={`rounded-md px-3 py-1.5 text-sm transition ${
-              filterTipo === opt.value
-                ? "bg-accent text-white"
-                : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-            }`}
-          >
-            {opt.label}
-          </button>
-        ))}
-      </div>
-      <div className="flex gap-1 rounded-lg border border-zinc-200 p-1 dark:border-zinc-800">
-        {statusOptions.map((opt) => (
-          <button
-            key={opt.value}
-            type="button"
-            onClick={() => onFilterStatusChange(opt.value)}
-            className={`rounded-md px-3 py-1.5 text-sm transition ${
-              filterStatus === opt.value
-                ? "bg-accent text-white"
-                : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-            }`}
-          >
-            {opt.label}
-          </button>
-        ))}
-      </div>
+    <div className="flex flex-wrap gap-3">
+      <Segmented options={tipoOptions} value={filterTipo} onChange={onFilterTipoChange} />
+      <Segmented options={statusOptions} value={filterStatus} onChange={onFilterStatusChange} />
     </div>
   );
 }
